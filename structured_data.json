@@ -1,0 +1,172 @@
+{
+    "decisions": [
+        {
+            "title": "Architecture decision for Maps API",
+            "summary": "All Google Maps API calls will be proxied through the backend to hide the API key from the client, implement server-side caching, and apply rate limiting per user/org.",
+            "source_file": "plan_v2.md"
+        },
+        {
+            "title": "Agent-decided architecture for location streaming",
+            "summary": "Location pipeline includes WebSocket for driver client, Node.js WebSocket server, and customer client subscribing via SSE.",
+            "source_file": "plan_v2.md"
+        },
+        {
+            "title": "Auth subsystem sensitivity classification",
+            "summary": "The Auth subsystem is designated as a high-sensitivity component requiring dual review and strict change management.",
+            "source_file": "security_notes.md"
+        },
+        {
+            "title": "JWT Access Tokens TTL",
+            "summary": "JWT Access Tokens must have a maximum TTL of 15 minutes, enforced at the token generation layer.",
+            "source_file": "security_notes.md"
+        },
+        {
+            "title": "Refresh Token Rotation",
+            "summary": "New refresh tokens are issued upon refresh, invalidating the old one to enforce single-use.",
+            "source_file": "security_notes.md"
+        },
+        {
+            "title": "Color Palette Finalized",
+            "summary": "The color scheme was selected after analyzing accessibility contrast ratios (WCAG AA compliance verified).",
+            "source_file": "system_spec.md"
+        },
+        {
+            "title": "Selected DBMS",
+            "summary": "PostgreSQL was selected based on native support for JSONB columns, row-level security, full-text search support, and ACID compliance.",
+            "source_file": "system_spec.md"
+        },
+        {
+            "title": "i18n Configuration Generated",
+            "summary": "The system must support Hebrew and English locales with specific configurations.",
+            "source_file": "system_spec.md"
+        }
+    ],
+    "rules": [
+        {
+            "rule": "כל הרכיבים חייבים לתמוך ב-RTL באופן מלא",
+            "scope": "UI"
+        },
+        {
+            "rule": "שימוש ב-Tailwind CSS בלבד",
+            "scope": "UI"
+        },
+        {
+            "rule": "כל הרכיבים חייבים לעקוב אחרי מבנה קבצים מסוים",
+            "scope": "UI"
+        },
+        {
+            "rule": "אין להשתמש במספרים קסומים",
+            "scope": "UI"
+        },
+        {
+            "rule": "כל האלמנטים האינטראקטיביים חייבים להיות עם תוויות נגישות",
+            "scope": "UI"
+        },
+        {
+            "rule": "יחס ניגודיות צבע: מינימום 4.5:1 לטקסט רגיל, 3:1 לטקסט גדול",
+            "scope": "UI"
+        },
+        {
+            "rule": "כל קלטי הטופס חייבים להיות עם אלמנטים <label> קשורים",
+            "scope": "UI"
+        },
+        {
+            "rule": "סגנונות פוקוס חייבים להיות נראים",
+            "scope": "UI"
+        },
+        {
+            "rule": "גבולות מצב חייבים להיות ברורים",
+            "scope": "UI"
+        },
+        {
+            "rule": "חוויית שגיאה עקבית",
+            "scope": "UI"
+        },
+        {
+            "rule": "All Google Maps API calls must be proxied through the backend.",
+            "scope": "Backend"
+        },
+        {
+            "rule": "Driver location broadcasting must use WebSocket every 3 seconds.",
+            "scope": "Backend"
+        },
+        {
+            "rule": "Code in the Auth module requires dual review (agent + human).",
+            "scope": "Backend"
+        },
+        {
+            "rule": "No automated refactoring without explicit approval.",
+            "scope": "Backend"
+        },
+        {
+            "rule": "All changes must be logged in the document.",
+            "scope": "Backend"
+        },
+        {
+            "rule": "The agent will never auto-merge PRs touching the Auth module.",
+            "scope": "Backend"
+        },
+        {
+            "rule": "Access Tokens must be stored in memory only (JS var).",
+            "scope": "Security"
+        },
+        {
+            "rule": "Refresh Tokens must be stored in httpOnly cookies.",
+            "scope": "Security"
+        },
+        {
+            "rule": "localStorage for any token is strictly prohibited.",
+            "scope": "Security"
+        },
+        {
+            "rule": "sessionStorage for access tokens is prohibited.",
+            "scope": "Security"
+        },
+        {
+            "rule": "Sending tokens as URL parameters is prohibited.",
+            "scope": "Security"
+        },
+        {
+            "rule": "Any code change that sets expiresIn to a value greater than 15m for access tokens will be automatically reverted by the agent.",
+            "scope": "Security"
+        },
+        {
+            "rule": "All UI strings must be externalized to translation files. Hard-coded Hebrew or English strings in components are not permitted.",
+            "scope": "UI"
+        },
+        {
+            "rule": "RTL layout enforced for Hebrew locale.",
+            "scope": "UI"
+        }
+    ],
+    "warnings": [
+        {
+            "area": "OrderCard",
+            "message": "OrderCard uses margin-left — flagged for refactor"
+        },
+        {
+            "area": "Google Maps API costs",
+            "message": "Google Maps API costs exceed budget."
+        },
+        {
+            "area": "WebSocket scaling",
+            "message": "WebSocket scaling issues under load."
+        },
+        {
+            "area": "PWA compatibility",
+            "message": "PWA not installable on some devices."
+        },
+        {
+            "area": "Hebrew RTL issues",
+            "message": "Hebrew RTL issues in Google Maps UI."
+        },
+        {
+            "area": "Security",
+            "message": "This document contains sensitive architectural decisions. Do not expose contents to client-facing LLM prompts or public repositories."
+        },
+        {
+            "area": "Migration",
+            "message": "Rolling back 20250228_003 (DROP `legacy_id`) requires restoring from backup — column data cannot be recovered from migration history alone."
+        }
+    ]
+}
